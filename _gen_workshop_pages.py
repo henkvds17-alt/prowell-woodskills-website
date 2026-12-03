@@ -247,7 +247,7 @@ function render(proj){
   if(PAGE.video.id){ $('#vslide .vposter').onclick=()=>{$('#vslide').innerHTML=`<iframe src="${embed(PAGE.video)}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="${PAGE.name} video"></iframe>`;}; }
   const track=$('#track'), th=[...$('#thumbs').children], n=items.length, prev=$('.nb-prev'), next=$('.nb-next');
   const idx=()=>Math.round(track.scrollLeft/track.clientWidth), go=i=>track.scrollTo({left:i*track.clientWidth});
-  const sync=()=>{const i=idx();th.forEach((t,j)=>t.classList.toggle('on',j===i));prev.disabled=i===0;next.disabled=i===n-1;$('#count').textContent=i===n-1?'Video':`${i+1} / ${n-1}`;};
+  const sync=()=>{const i=idx();th.forEach((t,j)=>t.classList.toggle('on',j===i));prev.disabled=i===0;next.disabled=i===n-1;const nv=PAGE.video.id?1:0; $('#count').textContent=(nv&&i===n-1)?'Video':`${i+1} / ${n-nv}`;};
   th.forEach((t,i)=>t.onclick=()=>go(i)); prev.onclick=()=>go(Math.max(0,idx()-1)); next.onclick=()=>go(Math.min(n-1,idx()+1));
   track.onscroll=()=>requestAnimationFrame(sync); track.scrollLeft=0; sync();
   track.querySelectorAll('img.zoom').forEach(im=>im.onclick=()=>lightbox(photos.map(p=>({src:src(p,1600,1200),title:proj?proj.name:'',text:alt(p)})),+im.dataset.i));
@@ -422,6 +422,40 @@ PAGES = {
      {'wix':'48e650_c536967e20044ac5b79e1b51b19a9474~mv2.jpeg','local':L(18),'alt':'Group working at the benches'},
      {'wix':'48e650_895e6e7a88dc48058d115c00134fa486~mv2.jpeg','local':L(10),'alt':'Tools and benches in the studio'},
      {'wix':'48e650_395dcf55cd4d4737b867572f8c2bc2ff~mv2.jpeg','local':L(5),'alt':'Projects taking shape'}]),
+
+ 'shaving-horse.html': dict(
+   name='Shaving Horse Kit', tag='Build-at-home kit · flat-packed · delivered in SA',
+   crumb='Shop', incTitle="What's in the box", bringTitle='What you need at home',
+   titleHtml='Build your own <em>shaving horse.</em>',
+   lede="Our young woodworkers kept asking how they can keep carving at home. So we designed this kit: a full-size shaving horse your child builds at home and then uses for years. Sit on it, press the foot pedal, and the clamp holds the wood tight while both hands work the drawknife. It is the classic green-woodworking bench, made from CNC-cut birch plywood and put together with screws only, no glue.",
+   photos=[
+     {'local':'images/shaving-horse/full-horse.webp','alt':'The Prowell WoodSkills shaving horse, fully built'},
+     {'local':'images/shaving-horse/side-view.webp','alt':'Side view: seat, planks, front clamp and foot pedal'},
+     {'local':'images/shaving-horse/clamp-head.webp','alt':'The clamp head pressing down on the work plank'},
+     {'local':'images/shaving-horse/back-leg-logo.webp','alt':'The back leg with the engraved Prowell WoodSkills logo'},
+     {'local':'images/shaving-horse/saw-guide-angles.webp','alt':'The seat doubles as a saw guide with engraved angles'},
+     {'local':'images/shaving-horse/drawknife-included.webp','alt':'The drawknife that comes with the kit'},
+     {'local':'images/shaving-horse/seat-and-planks.webp','alt':'Seat, planks and pin holes to set the seat position'}],
+   facts=[['Material','21 mm birch ply'],['Seat height','50 cm'],['Assembly','Screws only, no glue'],['Arrives','Flat-packed']],
+   price='R5,500', priceNote='Early-bird price for the first 3 kits. Normal price R6,499.',
+   bookLabel='Order a kit', mailSubject='Shaving horse kit order',
+   waMsg='Hi Henk,\n\nI would like to order a shaving horse kit.\n\nMy name:\nPhone number:\nTown / city for delivery:\nHow many kits:\n\nThanks!',
+   altHtml='No online payment: the button opens an email to us. We reply to confirm your order, delivery and payment.',
+   included=['All CNC-cut birch-ply parts, numbered in building order','All screws and dowels','A step-by-step building guide','A drawknife','2 pieces of wood to start carving'],
+   bring=['A drill or screwdriver','An adult helper for the build','A bit of floor space to work','Wood to shave once the starter pieces are done'],
+   learnTitle='What makes this shaving horse different',
+   learnAll=['Built by the kids themselves, from a numbered kit and an easy guide','Foot-pedal clamp: hands stay free for the drawknife','Seat moves along the pin holes to fit a growing child','The seat turns round into a saw guide with engraved angles','Strong slot-together joints and screws, no glue to wait for','Designed in our Paarl workshop: the same horse we use in class'],
+   sideTitle='How ordering works',
+   sideSteps=[['Order by email','Tap Order a kit, fill in your name, phone and town, and send.'],
+              ['We confirm','We reply to confirm your kit, delivery and payment.'],
+              ['Delivered','Your kit arrives flat-packed, anywhere in South Africa.'],
+              ['Build & carve','Build it with the guide, then start carving.']],
+   projectsBlock=dict(
+     ideasTitle='What kids can make on a shaving horse',
+     ideasIntro='Start easy and work up. A few of the projects a shaving horse and drawknife open up:',
+     ideas=[['Tent pegs','A quick first job: shave a point and a notch.'],['Wooden mallet','The first tool every green woodworker makes.'],['Spatula','A flat cooking spatula for the kitchen.'],['Butter knife','A smooth, safe knife for the family table.'],['Wooden spoon','The classic: the horse holds the blank while it takes shape.'],['Clothes pegs','Split and shaved pegs that really hold the washing.'],['Door wedge','A strong wedge from an offcut.'],['Play sword or wand','Kids love shaving their own and keeping it.'],['Walking stick','Bark off, handle shaped, ready for hikes.'],['Tool handle','A new handle that fits the hand.'],['Coat hooks','Shaved pegs in a board make a coat rack.'],['Stool legs','What the shaving horse was made for (for teens, with a parent).']],
+     note='A drawknife is sharp. Kids should always work with an adult close by, pull the knife towards themselves only with the wood clamped tight, and keep both hands on the handles.'),
+   videoLabel='Watch the shaving horse in action', video={'host':'youtube','id':''}, videoPoster={'local':'images/shaving-horse/full-horse.webp'}),
 }
 
 for fname, d in PAGES.items():
@@ -432,6 +466,10 @@ for fname, d in PAGES.items():
     hdr = header
     if fname == 'craft-together.html':  # group page: nav CTA requests a date by email, not a holiday spot
         hdr = hdr.replace('<a class="btn btn-primary" href="index.html#calendar">Book a holiday spot</a>', '<a class="btn btn-primary" href="mailto:henkvds17@gmail.com?subject=Craft%20Together%20booking%20request&body=Hi%20Henk%2C%0A%0AI%20would%20like%20to%20book%3A%0ADate%3A%0ATime%3A%0AGroup%20size%3A%0A%0AMy%20name%3A%0A">Request a date</a>')
-    page = top + hb + style + '\n' + CSS + '\n' + hdr + BODY + footer + '\n' + SCRIPT.replace('__PAGE__', json.dumps(d, ensure_ascii=False, indent=1)) + '\n'
+    body = BODY
+    if d.get('crumb'): body = body.replace('<a href="index.html#experiences">Experiences</a>', f"<span>{d['crumb']}</span>")
+    if d.get('incTitle'): body = body.replace("<h3>What's included</h3>", f"<h3>{d['incTitle']}</h3>")
+    if d.get('bringTitle'): body = body.replace('<h3>What to bring</h3>', f"<h3>{d['bringTitle']}</h3>")
+    page = top + hb + style + '\n' + CSS + '\n' + hdr + body + footer + '\n' + SCRIPT.replace('__PAGE__', json.dumps(d, ensure_ascii=False, indent=1)) + '\n'
     open(fname, 'w').write(page)
     print(fname, len(page))
