@@ -19,7 +19,7 @@ fbq('track','PageView');
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
 <script defer src="/_vercel/insights/script.js"></script>
 
-<meta name="description" content="Our young woodworkers kept asking how they can keep carving at home. So we designed this kit: a full-size shaving horse your child builds at home and then ">
+<meta name="description" content="Your child builds a real woodworking bench, then sits on it and carves swords, spoons and tent pegs. Delivered to your door, anywhere in South Africa.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Fredoka:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -654,6 +654,23 @@ fbq('track','PageView');
   .buy .p{display:flex;flex-direction:column;line-height:1.1;margin-right:auto;}
   .buy .p strong{font-family:var(--display);font-size:30px;font-weight:600;color:var(--red);font-variant-numeric:tabular-nums;}
   .buy .p span{font-size:12px;color:var(--charcoal-soft);margin-top:3px;max-width:230px;}
+  .feat{margin-top:28px;}
+  .feat h2{font-size:22px;margin-bottom:12px;}
+  .feat-row{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;}
+  .feat-card{background:var(--white);border-radius:16px;overflow:hidden;box-shadow:var(--shadow-sm);}
+  .feat-card img{width:100%;aspect-ratio:4/3;object-fit:cover;}
+  .feat-card b{display:block;font-family:var(--display);font-weight:700;font-size:16px;padding:10px 12px 2px;}
+  .feat-card span{display:block;font-size:13px;color:var(--charcoal-soft);padding:0 12px 12px;line-height:1.4;}
+  .strip.one{grid-template-columns:1fr;}
+  @media(max-width:860px){.feat-row{display:flex;overflow-x:auto;margin:0 -18px;padding:4px 18px 10px;scrollbar-width:none;}.feat-card{flex:0 0 62%;}}
+  /* early-bird deal (shaving horse) */
+  .buy.deal{position:relative;border:2px solid var(--red);padding-top:22px;}
+  .deal-badge{position:absolute;top:-13px;left:14px;background:var(--red);color:var(--white);font-family:var(--display);font-weight:700;font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:5px 12px;border-radius:100px;box-shadow:0 6px 14px -6px rgba(191,38,38,.7);}
+  .buy .p .was{font-size:15px;color:var(--charcoal-soft);text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:2px;font-weight:600;margin:0 0 2px;max-width:none;}
+  .buy .p .now{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+  .save{background:var(--gold);color:var(--charcoal);font-family:var(--display);font-weight:700;font-size:14px;padding:4px 10px;border-radius:8px;transform:rotate(-3deg);display:inline-block;}
+  .slots{display:flex;gap:6px;align-items:center;margin-top:8px;font-size:12.5px;font-weight:700;color:var(--charcoal);}
+  .slots i{width:22px;height:8px;border-radius:4px;background:var(--red);display:inline-block;}
   .buy .btn{padding:14px 24px;}
   .buy .alt{flex-basis:100%;font-size:12.5px;color:var(--charcoal-soft);}
   .buy .alt a{color:var(--red);font-weight:700;}
@@ -805,8 +822,8 @@ fbq('track','PageView');
           <p class="alt" id="alt"></p>
         </div>
         <div class="lists">
-          <div><h3>What's in the box</h3><ul id="inc"></ul></div>
-          <div><h3>What you need at home</h3><ul id="bring"></ul></div>
+          <div><h3>In the box</h3><ul id="inc"></ul></div>
+          <div><h3>You only need</h3><ul id="bring"></ul></div>
         </div>
       </div>
     </div>
@@ -850,162 +867,241 @@ fbq('track','PageView');
 /* ================= PAGE CONTENT — edit in Website Mockups/_gen_workshop_pages.py, then re-run ================= */
 const PAGE = {
  "name": "Shaving Horse Kit",
- "tag": "Build-at-home kit · flat-packed · delivered in SA",
+ "tag": "Build-it-yourself kit · delivered to your door",
  "crumb": "Shop",
- "incTitle": "What's in the box",
- "bringTitle": "What you need at home",
+ "incTitle": "In the box",
+ "bringTitle": "You only need",
  "titleHtml": "Build your own <em>shaving horse.</em>",
- "lede": "Our young woodworkers kept asking how they can keep carving at home. So we designed this kit: a full-size shaving horse your child builds at home and then uses for years. Sit on it, press the foot pedal, and the clamp holds the wood tight while both hands work the drawknife. It is the classic green-woodworking bench, made from CNC-cut birch plywood and put together with screws only, no glue.",
+ "lede": "Your child builds a real woodworking bench, then sits on it and carves swords, spoons and tent pegs. Delivered to your door, anywhere in South Africa.",
  "photos": [
   {
    "local": "images/shaving-horse/full-horse.webp",
-   "alt": "The Prowell WoodSkills shaving horse, fully built"
+   "alt": "The Prowell WoodSkills shaving horse"
   },
   {
    "local": "images/shaving-horse/side-view.webp",
-   "alt": "Side view: seat, planks, front clamp and foot pedal"
+   "alt": "Side view of the shaving horse"
   },
   {
    "local": "images/shaving-horse/clamp-head.webp",
-   "alt": "The clamp head pressing down on the work plank"
-  },
-  {
-   "local": "images/shaving-horse/back-leg-logo.webp",
-   "alt": "The back leg with the engraved Prowell WoodSkills logo"
+   "alt": "Foot-pedal clamp"
   },
   {
    "local": "images/shaving-horse/saw-guide-angles.webp",
-   "alt": "The seat doubles as a saw guide with engraved angles"
+   "alt": "Built-in saw guide"
   },
   {
    "local": "images/shaving-horse/drawknife-included.webp",
-   "alt": "The drawknife that comes with the kit"
+   "alt": "Drawknife included"
+  },
+  {
+   "local": "images/shaving-horse/back-leg-logo.webp",
+   "alt": "Engraved back leg"
   },
   {
    "local": "images/shaving-horse/seat-and-planks.webp",
-   "alt": "Seat, planks and pin holes to set the seat position"
+   "alt": "Adjustable seat"
   }
  ],
  "facts": [
   [
-   "Material",
+   "Delivery",
+   "Anywhere in SA"
+  ],
+  [
+   "Tool needed",
+   "Just a drill"
+  ],
+  [
+   "Glue",
+   "None, screws only"
+  ],
+  [
+   "Wood",
    "21 mm birch ply"
-  ],
-  [
-   "Seat height",
-   "50 cm"
-  ],
-  [
-   "Assembly",
-   "Screws only, no glue"
-  ],
-  [
-   "Arrives",
-   "Flat-packed"
   ]
  ],
  "price": "R5,500",
- "priceNote": "Early-bird price for the first 3 kits. Normal price R6,499.",
- "bookLabel": "Order a kit",
+ "priceNote": "First 3 kits only. Then R6,499.",
+ "deal": {
+  "badge": "Early-bird deal",
+  "was": "R6,499",
+  "save": "Save R999",
+  "slots": 3,
+  "slotsLabel": "Only 3 kits at this price"
+ },
+ "bookLabel": "Order my kit",
  "mailSubject": "Shaving horse kit order",
  "waMsg": "Hi Henk,\n\nI would like to order a shaving horse kit.\n\nMy name:\nPhone number:\nTown / city for delivery:\nHow many kits:\n\nThanks!",
- "altHtml": "No online payment: the button opens an email to us. We reply to confirm your order, delivery and payment.",
+ "altHtml": "<b>We deliver to your door, anywhere in South Africa.</b> Order by email, no online payment.",
  "included": [
-  "All CNC-cut birch-ply parts, numbered in building order",
+  "A real drawknife",
+  "Easy step-by-step guide",
   "All screws and dowels",
-  "A step-by-step building guide",
-  "A drawknife",
   "2 pieces of wood to start carving"
  ],
  "bring": [
-  "A drill or screwdriver",
-  "An adult helper for the build",
-  "A bit of floor space to work",
-  "Wood to shave once the starter pieces are done"
+  "A drill"
  ],
- "learnTitle": "What makes this shaving horse different",
- "learnAll": [
-  "Built by the kids themselves, from a numbered kit and an easy guide",
-  "Foot-pedal clamp: hands stay free for the drawknife",
-  "Seat moves along the pin holes to fit a growing child",
-  "The seat turns round into a saw guide with engraved angles",
-  "Strong slot-together joints and screws, no glue to wait for",
-  "Designed in our Paarl workshop: the same horse we use in class"
+ "features": [
+  [
+   "Foot-pedal clamp",
+   "Push the pedal and the wood locks tight. Both hands free.",
+   "images/shaving-horse/clamp-head.webp"
+  ],
+  [
+   "Built-in saw guide",
+   "Turn the seat round: engraved angles for perfect cuts.",
+   "images/shaving-horse/saw-guide-angles.webp"
+  ],
+  [
+   "Grows with your child",
+   "Move the seat along the pin holes.",
+   "images/shaving-horse/seat-and-planks.webp"
+  ],
+  [
+   "Drawknife included",
+   "Start carving the day it is built.",
+   "images/shaving-horse/drawknife-included.webp"
+  ],
+  [
+   "Built by kids",
+   "Numbered parts, screws only, no glue.",
+   "images/shaving-horse/back-leg-logo.webp"
+  ]
  ],
- "sideTitle": "How ordering works",
+ "featuresTitle": "Packed with clever features",
+ "sideTitle": "Order in 4 easy steps",
  "sideSteps": [
   [
-   "Order by email",
-   "Tap Order a kit, fill in your name, phone and town, and send."
+   "Tap Order",
+   "Send us your name, phone and town."
   ],
   [
    "We confirm",
-   "We reply to confirm your kit, delivery and payment."
+   "We reply with delivery and payment."
   ],
   [
-   "Delivered",
-   "Your kit arrives flat-packed, anywhere in South Africa."
+   "We deliver",
+   "Flat-packed, to your door."
   ],
   [
    "Build & carve",
-   "Build it with the guide, then start carving."
+   "Then the fun starts."
   ]
  ],
- "projectsBlock": {
-  "ideasTitle": "What kids can make on a shaving horse",
-  "ideasIntro": "Start easy and work up. A few of the projects a shaving horse and drawknife open up:",
-  "ideas": [
-   [
-    "Tent pegs",
-    "A quick first job: shave a point and a notch."
-   ],
-   [
-    "Wooden mallet",
-    "The first tool every green woodworker makes."
-   ],
-   [
-    "Spatula",
-    "A flat cooking spatula for the kitchen."
-   ],
-   [
-    "Butter knife",
-    "A smooth, safe knife for the family table."
-   ],
-   [
-    "Wooden spoon",
-    "The classic: the horse holds the blank while it takes shape."
-   ],
-   [
-    "Clothes pegs",
-    "Split and shaved pegs that really hold the washing."
-   ],
-   [
-    "Door wedge",
-    "A strong wedge from an offcut."
-   ],
-   [
-    "Play sword or wand",
-    "Kids love shaving their own and keeping it."
-   ],
-   [
-    "Walking stick",
-    "Bark off, handle shaped, ready for hikes."
-   ],
-   [
-    "Tool handle",
-    "A new handle that fits the hand."
-   ],
-   [
-    "Coat hooks",
-    "Shaved pegs in a board make a coat rack."
-   ],
-   [
-    "Stool legs",
-    "What the shaving horse was made for (for teens, with a parent)."
+ "projectsTitle": "What your child can make on it",
+ "projectsIntro": "Start easy, then work up. Always with an adult close by: a drawknife is sharp.",
+ "projects": [
+  {
+   "id": "p-tent-pegs",
+   "name": "Tent pegs",
+   "level": "Easy first project",
+   "blurb": "",
+   "photos": [
+    "images/shaving-horse/projects/tent-pegs.webp"
    ]
-  ],
-  "note": "A drawknife is sharp. Kids should always work with an adult close by, pull the knife towards themselves only with the wood clamped tight, and keep both hands on the handles."
- },
+  },
+  {
+   "id": "p-mallet",
+   "name": "Wooden mallet",
+   "level": "Easy",
+   "blurb": "",
+   "photos": [
+    "images/shaving-horse/projects/mallet.webp"
+   ]
+  },
+  {
+   "id": "p-sword",
+   "name": "Sword & wand",
+   "level": "Kids love this one",
+   "blurb": "",
+   "photos": [
+    "images/shaving-horse/projects/sword.webp"
+   ]
+  },
+  {
+   "id": "p-spoon",
+   "name": "Wooden spoon",
+   "level": "The classic",
+   "blurb": "",
+   "photos": [
+    "images/shaving-horse/projects/spoon.webp"
+   ]
+  },
+  {
+   "id": "p-butter-knife",
+   "name": "Butter knife",
+   "level": "Easy",
+   "blurb": "",
+   "photos": [
+    "images/shaving-horse/projects/butter-knife.webp"
+   ]
+  },
+  {
+   "id": "p-spatula",
+   "name": "Spatula",
+   "level": "Easy",
+   "blurb": "",
+   "photos": [
+    "images/shaving-horse/projects/spatula.webp"
+   ]
+  },
+  {
+   "id": "p-clothes-pegs",
+   "name": "Clothes pegs",
+   "level": "Easy",
+   "blurb": "",
+   "photos": [
+    "images/shaving-horse/projects/clothes-pegs.webp"
+   ]
+  },
+  {
+   "id": "p-door-wedge",
+   "name": "Door wedge",
+   "level": "Easy",
+   "blurb": "",
+   "photos": [
+    "images/shaving-horse/projects/door-wedge.webp"
+   ]
+  },
+  {
+   "id": "p-walking-stick",
+   "name": "Walking stick",
+   "level": "Medium",
+   "blurb": "",
+   "photos": [
+    "images/shaving-horse/projects/walking-stick.webp"
+   ]
+  },
+  {
+   "id": "p-tool-handle",
+   "name": "Tool handle",
+   "level": "Medium",
+   "blurb": "",
+   "photos": [
+    "images/shaving-horse/projects/tool-handle.webp"
+   ]
+  },
+  {
+   "id": "p-coat-hooks",
+   "name": "Coat hooks",
+   "level": "Medium",
+   "blurb": "",
+   "photos": [
+    "images/shaving-horse/projects/coat-hooks.webp"
+   ]
+  },
+  {
+   "id": "p-stool-legs",
+   "name": "Stool legs",
+   "level": "For teens, with a parent",
+   "blurb": "",
+   "photos": [
+    "images/shaving-horse/projects/stool-legs.webp"
+   ]
+  }
+ ],
  "videoLabel": "Watch the shaving horse in action",
  "video": {
   "host": "youtube",
@@ -1077,6 +1173,9 @@ $('#crumbName').textContent=PAGE.name; $('#tag').textContent=PAGE.tag; $('#title
 $('#lede').textContent=PAGE.lede||'';
 $('#facts').innerHTML=PAGE.facts.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
 $('#price').textContent=PAGE.price; $('#priceNote').textContent=PAGE.priceNote;
+if(PAGE.deal){ const D=PAGE.deal, bx=$('.buy'); bx.classList.add('deal'); bx.insertAdjacentHTML('afterbegin',`<span class="deal-badge">${D.badge}</span>`);
+  $('#price').outerHTML=`<span class="was">${D.was}</span><span class="now"><strong id="price">${PAGE.price}</strong><span class="save">${D.save}</span></span>`;
+  $('#priceNote').insertAdjacentHTML('afterend',`<span class="slots">${'<i></i>'.repeat(D.slots)} ${D.slotsLabel}</span>`); }
 const book=$('#book'); book.textContent=PAGE.bookLabel;
 if(PAGE.bookHref){book.href=PAGE.bookHref;} else {book.href=mail(PAGE.mailSubject,PAGE.waMsg);}
 $('#alt').innerHTML=PAGE.altHtml||'';
@@ -1086,10 +1185,13 @@ $('#sideBody').innerHTML=PAGE.sideSteps?`<div class="steps">${PAGE.sideSteps.map
 if(PAGE.learnAll){
   $('#stripTitle').textContent=PAGE.learnTitle;
   $('#stripBody').innerHTML=`<ul class="learn">${li(PAGE.learnAll)}</ul>`;
-} else {
+} else if(PAGE.day){
   $('#stripTitle').textContent=PAGE.dayTitle;
   $('#stripBody').innerHTML=`<div class="steps">${PAGE.day.map((d,i)=>`<div><b><i>${i+1}</i>${d[0]}</b><span>${d[1]}</span></div>`).join('')}</div>`;
 }
+if(PAGE.features){ const pb=$('#pblock'); pb.hidden=false; pb.className='feat';
+  pb.innerHTML=`<h2>${PAGE.featuresTitle}</h2><div class="feat-row">${PAGE.features.map(f=>`<div class="feat-card"><img src="${f[2]}" alt="${f[0]}" loading="lazy"><b>${f[0]}</b><span>${f[1]}</span></div>`).join('')}</div>`;
+  const st=$('.strip'); st.classList.add('one'); st.firstElementChild.remove(); }
 render(null);
 // projects showcase (the experience stays the same; the project is what they take home)
 if(PAGE.projects){
