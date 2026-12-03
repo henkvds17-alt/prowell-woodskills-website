@@ -986,7 +986,7 @@ const faqs = [
   {q:"Is it safe?",a:"Yes. Groups are small and fully supervised. Kids use hand tools and selected power tools only under instruction, and closed shoes are required."},
   {q:"What should we bring?",a:"Closed shoes, clothes that can take wood dust, a water bottle and a snack. All tools and materials are supplied."},
   {q:"How do I know if a date still has spots?",a:"The calendar reads the spots left straight from our booking system, so the number you see is what is left right now. Fully booked dates are greyed out."},
-  {q:"What if the date I want is full?",a:"Choose another date for the same project, or join the waiting list on the booking page. If a spot opens, you will hear from us."},
+  {q:"What if the date I want is full?",a:"Full sessions disappear from the booking page. Please pick another date, or ask us about the next holiday."},
   {q:"Can I book for more than one child?",a:"Yes. Choose the number of kids when you book. Each child builds and takes home their own project."},
   {q:"How do I pay?",a:"You pay online when you book on our booking page. Your spot is confirmed straight away."},
   {q:"When do I drop off and fetch?",a:"Drop off at the start time and fetch at the end time shown on the calendar. Each session is 3 hours."},
@@ -1166,7 +1166,7 @@ function renderUrgency(){ // live numbers only, never a stale count
   const u=$('#calUrgency'); if(!u) return;
   const up=allSessions(); if(SPOTS_STATE!=='live'||!up.length){u.hidden=true;return;}
   const left=up.reduce((a,s)=>a+(s.full?0:(s.left||0)),0), full=up.filter(s=>s.full).length;
-  u.innerHTML=left?`<b>${left} spot${left===1?'':'s'} left</b> across ${up.length-full} date${up.length-full===1?'':'s'}${full?` · ${full} session${full===1?' is':'s are'} already full`:''}. Updated live.`:`<b>All holiday sessions are fully booked.</b> Join the waiting list on the booking page.`;
+  u.innerHTML=left?`<b>${left} spot${left===1?'':'s'} left</b> across ${up.length-full} date${up.length-full===1?'':'s'}${full?` · ${full} session${full===1?' is':'s are'} already full`:''}. Updated live.`:`<b>All holiday sessions are fully booked.</b> New dates follow for the next school holiday.`;
   u.hidden=false;
 }
 function renderAll(){renderFilter();renderCal();renderList();renderUrgency();}
