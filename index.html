@@ -116,9 +116,6 @@ fbq('track','PageView');
   .cal-notice svg{flex:0 0 auto;color:var(--red);margin-top:3px;}
   .cal-notice p{font-size:15px;line-height:1.5;margin:0;}
   .dec-notice[hidden]{display:none!important;}
-  .promo-notice[hidden]{display:none!important;}
-  .ws-promo{display:flex;flex-direction:column;gap:2px;background:var(--gold-light);border:1px solid var(--gold);color:var(--charcoal);border-radius:14px;padding:10px 14px;margin:0 0 14px;font-size:14.5px;line-height:1.45;}
-  .ws-promo b{font-weight:800;}
   .hero-badge .pin{color:var(--gold);flex:0 0 auto;}
   .hero h1 em{position:relative;display:inline-block;}
   .hero h1 .swoosh{position:absolute;left:0;bottom:-.2em;width:62%;height:.26em;}
@@ -368,6 +365,9 @@ fbq('track','PageView');
   .visit-list li{display:flex;gap:12px;align-items:flex-start;font-size:15px;}
   .visit-list li .check{margin-top:3px;}
 
+  .cal-urgency{margin-top:10px;display:inline-block;background:var(--white);border:1px solid var(--red);color:var(--charcoal);border-radius:100px;padding:7px 16px;font-size:14.5px;}
+  .cal-urgency b{color:var(--red);}
+  .cal-urgency[hidden]{display:none!important;}
   /* FAQ */
   .faq{background:var(--cream-dark);}
   .faq-list{max-width:800px;margin:0 auto;}
@@ -639,7 +639,6 @@ fbq('track','PageView');
   <div class="wrap hero-grid">
     <div class="hero-copy">
       <a class="hero-notice dec-notice" href="#calendar" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg><span><b>December holiday dates</b> will be released soon</span></a>
-      <a class="hero-notice promo-notice" href="#calendar" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg><span><b>Until 20 Nov:</b> book all 8 spots, get 20% off</span></a>
       <div class="hero-badge"><svg class="pin" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.6A2.6 2.6 0 1 1 12 6.4a2.6 2.6 0 0 1 0 5.2z"/></svg> Woodworking studio in Paarl</div>
       <h1>Hands-on fun<br><em>for all.<svg class="swoosh" viewBox="0 0 200 18" preserveAspectRatio="none" aria-hidden="true"><path d="M4 13C55 4 135 3 196 9" fill="none" stroke="#E0A83E" stroke-width="6" stroke-linecap="round"/></svg></em></h1>
       <p class="lede">Discover the joy of making something with your own hands. Hands-on woodworking experiences for kids and adults.</p>
@@ -725,9 +724,9 @@ fbq('track','PageView');
       <span class="eyebrow">Kids Holiday Experience calendar</span>
       <h2>Upcoming holiday dates.</h2>
       <p>One-day experiences. Pick a project to see only its dates, or tap a day to book.</p>
+      <p class="cal-urgency" id="calUrgency" hidden></p>
     </div>
     <div class="cal-notice dec-notice reveal" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg><p><b>December holiday dates will be released soon.</b> We're planning the summer holiday experiences now, so check back here soon.</p></div>
-    <div class="cal-notice promo-notice reveal" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg><p><b>Early-bird special: book all 8 spots in one booking and get 20% off.</b> Bring the cousins, friends or the whole class. Book by 20 November.</p></div>
     <div class="cal-shell">
       <div class="cal-card reveal">
         <div class="cal-top">
@@ -901,7 +900,6 @@ const workshops = [
     blurb:"One day in the school holidays building a project from start to finish. Choose your project when you book.",
     more:{label:"Read more", href:"holiday-projects.html"},
     facts:[["Duration","1 day · 3 hrs"],["Group","Max 8 kids"],["Level","Beginner"],["Language","Afr & Eng"]],
-    promo:{until:"2026-11-21T00:00:00+02:00", title:"Early-bird special until 20 November", text:"Book all 8 spots in one booking and get 20% off. Bring the cousins, friends or the whole class."},
     price:"R370", priceNote:"per child, per project, materials included",
     booking:"online", cta:"See dates & book", href:"#calendar" },
   { name:"Kids Birthday Party", audience:"Kids", tag:"Kids · ages 8–16", photo:"images/studio/studio-23.webp",
@@ -920,29 +918,28 @@ const workshops = [
     booking:"request", cta:"Request booking", href: mail("Craft Together booking request", WA_CRAFT) }
 ];
 
-/* KIDS HOLIDAY WORKSHOP SESSIONS — mirrors the Wix booking calendar ("2-Day Kids Holiday Experience").
-   One line per session (each workshop is a single day). Two sessions on the same day are fine (different times/projects).
-   Format: date "YYYY-MM-DD", start/end "HH:MM", project = name shown on the calendar
-   (should match a project on holiday-projects.html). Availability/spots are handled by Wix.
-   December 2026 holiday schedule (Granola "Holiday workshops schedule", 23 Oct 2026). Add the same sessions in Wix. */
-/* Per session: full:true = fully booked (greyed out, can't be chosen); left:N = exact spots left (shown on every session, red at 2 or fewer).
-   Kept in sync with Wix every 4 hours by the scheduled task "Prowell WoodSkills spots left sync". Last synced 27 Nov 2026 12:40 (matches Wix). */
+/* KIDS HOLIDAY SESSIONS — PROJECT MAP ONLY (Henk 2 Dec 2026: the page must never show hand-copied spots).
+   Dates, times and spots come LIVE from Wix in the visitor's browser (liveSpots() below): every Wix session shows,
+   cancelled ones disappear. This list only says which PROJECT runs at a date + start time, because Wix has one
+   "Kids Holiday Woodworking Experience" service for all projects. A Wix session missing here shows as "Kids Holiday Experience".
+   If Wix can't be reached, these dates show with "spots shown when you book" (never old numbers).
+   Format: date "YYYY-MM-DD", start/end "HH:MM", project = name on the calendar (must match holiday-projects.html). */
 const SESSIONS = [
-  {date:"2026-11-30", start:"14:00", end:"17:00", project:"Book Stand", left:3},
-  {date:"2026-12-02", start:"14:00", end:"17:00", project:"Serving Tray", left:6},
-  {date:"2026-12-07", start:"08:30", end:"11:30", project:"Christmas Decor Set", full:true},
-  {date:"2026-12-08", start:"08:30", end:"11:30", project:"Serving Tray", left:2},
-  {date:"2026-12-08", start:"14:00", end:"17:00", project:"Offcut Box", left:2},
-  {date:"2026-12-09", start:"08:30", end:"11:30", project:"Key Rack", left:5},
-  {date:"2026-12-09", start:"14:00", end:"17:00", project:"Christmas Decor Set", full:true},
-  {date:"2026-12-10", start:"08:30", end:"11:30", project:"Coat Rack", full:true},
-  {date:"2026-12-10", start:"14:00", end:"17:00", project:"Serving Tray", left:2},
-  {date:"2026-12-11", start:"08:30", end:"11:30", project:"Book Stand", full:true},
-  {date:"2026-12-11", start:"14:00", end:"17:00", project:"Christmas Decor Set", left:6},
-  {date:"2026-12-14", start:"08:30", end:"11:30", project:"Offcut Box", full:true},
-  {date:"2026-12-14", start:"14:00", end:"17:00", project:"Key Rack", left:8},
-  {date:"2026-12-15", start:"08:30", end:"11:30", project:"Christmas Decor Set", full:true},
-  {date:"2026-12-15", start:"14:00", end:"17:00", project:"Coat Rack", left:3}
+  {date:"2026-11-30", start:"14:00", end:"17:00", project:"Book Stand"},
+  {date:"2026-12-02", start:"14:00", end:"17:00", project:"Serving Tray"},
+  {date:"2026-12-07", start:"08:30", end:"11:30", project:"Christmas Decor Set"},
+  {date:"2026-12-08", start:"08:30", end:"11:30", project:"Serving Tray"},
+  {date:"2026-12-08", start:"14:00", end:"17:00", project:"Offcut Box"},
+  {date:"2026-12-09", start:"08:30", end:"11:30", project:"Key Rack"},
+  {date:"2026-12-09", start:"14:00", end:"17:00", project:"Christmas Decor Set"},
+  {date:"2026-12-10", start:"08:30", end:"11:30", project:"Coat Rack"},
+  {date:"2026-12-10", start:"14:00", end:"17:00", project:"Serving Tray"},
+  {date:"2026-12-11", start:"08:30", end:"11:30", project:"Book Stand"},
+  {date:"2026-12-11", start:"14:00", end:"17:00", project:"Christmas Decor Set"},
+  {date:"2026-12-14", start:"08:30", end:"11:30", project:"Offcut Box"},
+  {date:"2026-12-14", start:"14:00", end:"17:00", project:"Key Rack"},
+  {date:"2026-12-15", start:"08:30", end:"11:30", project:"Christmas Decor Set"},
+  {date:"2026-12-15", start:"14:00", end:"17:00", project:"Coat Rack"}
 ];
 
 /* PUBLIC SCHOOL HOLIDAYS (learners) — national DBE calendar, followed by all provinces incl. Western Cape.
@@ -988,6 +985,11 @@ const faqs = [
   {q:"How does the Kids Holiday Experience work?",a:"Each experience is a single 3-hour session on one day. Your child finishes the project and takes it home the same day. See the holiday projects page for what they can build."},
   {q:"Is it safe?",a:"Yes. Groups are small and fully supervised. Kids use hand tools and selected power tools only under instruction, and closed shoes are required."},
   {q:"What should we bring?",a:"Closed shoes, clothes that can take wood dust, a water bottle and a snack. All tools and materials are supplied."},
+  {q:"How do I know if a date still has spots?",a:"The calendar reads the spots left straight from our booking system, so the number you see is what is left right now. Fully booked dates are greyed out."},
+  {q:"What if the date I want is full?",a:"Choose another date for the same project, or join the waiting list on the booking page. If a spot opens, you will hear from us."},
+  {q:"Can I book for more than one child?",a:"Yes. Choose the number of kids when you book. Each child builds and takes home their own project."},
+  {q:"How do I pay?",a:"You pay online when you book on our booking page. Your spot is confirmed straight away."},
+  {q:"When do I drop off and fetch?",a:"Drop off at the start time and fetch at the end time shown on the calendar. Each session is 3 hours."},
   {q:"How do I book a Kids Birthday Party?",a:"Tap \"Request booking\" on the Kids Birthday Party card and send us your preferred date, time, number of kids (up to 8) and the project the whole group will build. We'll confirm a session that suits you. You bring the cake, drinks and extras, or add a decorated cake for R300."},
   {q:"Can adults or whole families join?",a:"Yes. Craft Together is our group experience for 5 to 8 people: families, friends celebrating, work teams or visitors to the Winelands. It runs on weekdays and is booked by request."},
   {q:"Where is the studio?",a:"Our studio is in Paarl, Western Cape. Search for Prowell WoodSkills on Google Maps, or use the directions button in the Visit section."},
@@ -1009,7 +1011,6 @@ workshops.forEach(w=>{
       <span class="ws-tag">${w.tag}</span>
       <h3>${w.name}</h3>
       <p>${w.blurb}</p>
-      ${w.promo&&new Date()<new Date(w.promo.until)?`<div class="ws-promo"><b>🎉 ${w.promo.title}</b><span>${w.promo.text}</span></div>`:''}
       <dl class="ws-facts">${w.facts.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
       <div class="ws-price"><strong>${w.price}</strong><span>${w.priceNote}</span></div>
       <a class="btn ${w.booking==='online'?'btn-primary':'btn-dark'}" href="${w.href}" ${ext?'target="_blank" rel="noopener"':''}>${w.cta}</a>
@@ -1036,6 +1037,7 @@ const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${Str
 const parse=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d);};
 let useSample=false, viewY=today.getFullYear(), viewM=today.getMonth(), selected=null, filterProj=null, selSess=null; // selSess = "date|start" of the chosen session
 const spotsTxt=n=>`${n} spot${n===1?'':'s'} left`;
+let SPOTS_STATE='loading'; // 'loading' | 'live' (numbers from Wix) | 'offline' (Wix unreachable: no numbers shown)
 const allSessions=()=> SESSIONS.filter(s=>parse(s.date)>=today).sort((a,b)=>(a.date+a.start).localeCompare(b.date+b.start));
 const sessions=()=> allSessions().filter(s=>!filterProj||s.project===filterProj);
 
@@ -1152,6 +1154,7 @@ function renderList(){
           <div class="n"><b>${s.project}</b><span>${fmtDay(d)} · ${s.start}–${s.end}${s.full?'<i class="sbadge full">Fully booked</i>':(s.left?`<i class="sbadge ${s.left<=2?'low':'ok'}">${spotsTxt(s.left)}</i>`:'')}</span></div>
           </div>`;}).join('')
         :`<p class="panel-note" style="border:none;padding:0">No dates for this project yet. New dates are added before every school holiday.</p>`}</div>
+      ${SPOTS_STATE==='live'?'':`<p class="panel-note" style="border:none;padding:0 0 8px">${SPOTS_STATE==='loading'?'Checking spots left…':'Spots left are shown when you book.'}</p>`}
       <div class="book-remind">${remindHtml()}</div>
       <button class="btn btn-primary panel-book" type="button" id="bookBtn">Book a date</button>
       <a class="ws-more" href="holiday-projects.html${filterProj&&projInfo(filterProj)?'#'+projInfo(filterProj).id:''}">${filterProj?'More about the '+filterProj:'See all the projects'} &rarr;</a>${note}`;
@@ -1159,7 +1162,14 @@ function renderList(){
   const bb=$('#bookBtn'); if(bb) bb.onclick=openBookModal;
   box.querySelectorAll('.srow').forEach(r=>r.onclick=()=>{selected=r.dataset.date;selSess=r.dataset.key;const d=parse(r.dataset.date);viewY=d.getFullYear();viewM=d.getMonth();renderCal();renderList();});
 }
-function renderAll(){renderFilter();renderCal();renderList();}
+function renderUrgency(){ // live numbers only, never a stale count
+  const u=$('#calUrgency'); if(!u) return;
+  const up=allSessions(); if(SPOTS_STATE!=='live'||!up.length){u.hidden=true;return;}
+  const left=up.reduce((a,s)=>a+(s.full?0:(s.left||0)),0), full=up.filter(s=>s.full).length;
+  u.innerHTML=left?`<b>${left} spot${left===1?'':'s'} left</b> across ${up.length-full} date${up.length-full===1?'':'s'}${full?` · ${full} session${full===1?' is':'s are'} already full`:''}. Updated live.`:`<b>All holiday sessions are fully booked.</b> Join the waiting list on the booking page.`;
+  u.hidden=false;
+}
+function renderAll(){renderFilter();renderCal();renderList();renderUrgency();}
 
 // hover preview of a project (calendar chips, date rows, filter buttons)
 const pop=$('#projPop');
@@ -1179,31 +1189,48 @@ $('#calPrev').onclick=()=>{viewM--; if(viewM<0){viewM=11;viewY--;} renderCal();}
 $('#calNext').onclick=()=>{viewM++; if(viewM>11){viewM=0;viewY++;} renderCal();};
 jumpToStart();
 renderAll();
-/* LIVE SPOTS: read spots left straight from Wix (read-only visitor access, public client id), so the calendar is always exact.
-   The left/full flags in SESSIONS are only the fallback if Wix can't be reached. Wix OAuth app "PWS landing page spots". */
+/* LIVE SESSIONS + SPOTS from Wix (read-only visitor token, public client id; Wix OAuth app "PWS landing page spots").
+   Builds the calendar from Wix itself: every upcoming Wix session shows with its exact spots left, cancelled ones
+   disappear, a new Wix session appears without editing this page. Project names come from the SESSIONS map above.
+   Wix unreachable -> SPOTS_STATE 'offline': map dates show, no numbers ("spots shown when you book"). */
 (async function liveSpots(){
   const CLIENT_ID="ef273719-e04c-48b8-a719-9330e6037963", SERVICE_ID="6216c77e-18dd-4a38-936e-fad409dfda08";
+  const offline=()=>{SPOTS_STATE='offline'; renderAll();};
   try{
     let tok=null;
     try{const c=JSON.parse(sessionStorage.getItem('pwsTok')||'null'); if(c&&c.exp>Date.now()) tok=c.t;}catch(e){}
     if(!tok){
       const r=await fetch('https://www.wixapis.com/oauth2/token',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({clientId:CLIENT_ID,grantType:'anonymous'})});
-      const j=await r.json(); tok=j.access_token; if(!tok) return;
+      const j=await r.json(); tok=j.access_token; if(!tok) return offline();
       try{sessionStorage.setItem('pwsTok',JSON.stringify({t:tok,exp:Date.now()+((j.expires_in||3600)-300)*1000}));}catch(e){}
     }
-    const pad=n=>String(n).padStart(2,'0'), d0=new Date(), d1=new Date(Date.now()+180*864e5);
+    const pad=n=>String(n).padStart(2,'0'), d0=new Date(), d1=new Date(Date.now()+365*864e5);
     const ld=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
-    const body={fromLocalDate:ld(d0)+'T00:00:00',toLocalDate:ld(d1)+'T23:59:59',timeZone:'Africa/Johannesburg',serviceIds:[SERVICE_ID],includeNonBookable:true,cursorPaging:{limit:100}};
-    const r=await fetch('https://www.wixapis.com/_api/service-availability/v2/time-slots/event',{method:'POST',headers:{'Content-Type':'application/json','Authorization':tok},body:JSON.stringify(body)});
-    if(!r.ok) return;
-    const j=await r.json(), map={};
-    (j.timeSlots||[]).forEach(t=>{ if(t.localStartDate&&typeof t.remainingCapacity==='number') map[t.localStartDate.slice(0,16)]=t.remainingCapacity; });
-    let changed=false;
-    SESSIONS.forEach(x=>{const n=map[x.date+'T'+x.start]; if(n===undefined) return;
-      const full=n<=0, left=full?undefined:n;
-      if(!!x.full!==full||x.left!==left){changed=true; if(full){x.full=true;delete x.left;}else{x.left=n;delete x.full;}}});
-    if(changed) renderAll();
-  }catch(e){ /* keep the built-in numbers */ }
+    let slots=[], cursor=null;
+    for(let page=0;page<5;page++){
+      const body={fromLocalDate:ld(d0)+'T00:00:00',toLocalDate:ld(d1)+'T23:59:59',timeZone:'Africa/Johannesburg',serviceIds:[SERVICE_ID],includeNonBookable:true,cursorPaging:cursor?{limit:100,cursor}:{limit:100}};
+      const r=await fetch('https://www.wixapis.com/_api/service-availability/v2/time-slots/event',{method:'POST',headers:{'Content-Type':'application/json','Authorization':tok},body:JSON.stringify(body)});
+      if(!r.ok) return offline();
+      const j=await r.json(); if(!Array.isArray(j.timeSlots)) return offline();
+      slots=slots.concat(j.timeSlots);
+      const pm=j.pagingMetadata||{}; cursor=pm.cursors&&pm.cursors.next; if(!pm.hasNext||!cursor) break;
+    }
+    const map={}; SESSIONS.forEach(x=>map[x.date+'T'+x.start]=x);
+    const live=[];
+    slots.forEach(t=>{
+      if(!t.localStartDate) return;
+      if(t.nonBookableReasons&&t.nonBookableReasons.eventCancelled) return;
+      const date=t.localStartDate.slice(0,10), start=t.localStartDate.slice(11,16), end=(t.localEndDate||'').slice(11,16);
+      const m=map[date+'T'+start], n=typeof t.remainingCapacity==='number'?t.remainingCapacity:null;
+      const x={date,start,end:end||(m&&m.end)||'',project:m?m.project:'Kids Holiday Experience'};
+      if(n!==null){ if(n<=0) x.full=true; else x.left=n; }
+      live.push(x);
+    });
+    SESSIONS.length=0; live.forEach(x=>SESSIONS.push(x));
+    SPOTS_STATE='live';
+    if(!selected) jumpToStart();
+    renderAll();
+  }catch(e){ offline(); }
 })();
 
 // studio gallery, skills, good-to-know, faq
@@ -1239,8 +1266,6 @@ if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: red
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('pre');io.unobserve(e.target);}}),{threshold:.12});
   document.querySelectorAll('.reveal').forEach(el=>{if(el.getBoundingClientRect().top>innerHeight){el.classList.add('pre');io.observe(el);}});
 }
-/* Early-bird group special (book 8, 20% off): shows until 20 Nov 2026, then hides itself. Discount runs automatically in Wix. */
-if(new Date()<new Date("2026-11-21T00:00:00+02:00")) document.querySelectorAll('.promo-notice').forEach(e=>e.hidden=false);
 /* December-holiday notice: shows until a session in the summer school holiday (10 Dec 2026 – 12 Jan 2027) is added to SESSIONS, then hides itself. */
 (function(){const hasDec=SESSIONS.some(s=>s.date>="2026-12-10"&&s.date<="2027-01-12"); const over=new Date()>new Date("2027-01-12");
   if(!hasDec&&!over) document.querySelectorAll('.dec-notice').forEach(e=>{ if(e.classList.contains('cal-notice')&&!SESSIONS.length) return; /* empty calendar already says dates are coming */ e.hidden=false;});})();
