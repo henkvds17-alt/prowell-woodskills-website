@@ -477,7 +477,6 @@ PAGES = {
      dict(id='p-spoon', name='Wooden spoon', level='The classic', blurb='', photos=['images/shaving-horse/projects/spoon.webp']),
      dict(id='p-butter-knife', name='Butter knife', level='Easy', blurb='', photos=['images/shaving-horse/projects/butter-knife.webp']),
      dict(id='p-spatula', name='Spatula', level='Easy', blurb='', photos=['images/shaving-horse/projects/spatula.webp']),
-     dict(id='p-clothes-pegs', name='Clothes pegs', level='Easy', blurb='', photos=['images/shaving-horse/projects/clothes-pegs.webp']),
      dict(id='p-door-wedge', name='Door wedge', level='Easy', blurb='', photos=['images/shaving-horse/projects/door-wedge.webp']),
      dict(id='p-walking-stick', name='Walking stick', level='Medium', blurb='', photos=['images/shaving-horse/projects/walking-stick.webp']),
      dict(id='p-tool-handle', name='Tool handle', level='Medium', blurb='', photos=['images/shaving-horse/projects/tool-handle.webp']),
