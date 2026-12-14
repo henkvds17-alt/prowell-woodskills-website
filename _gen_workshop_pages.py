@@ -2,7 +2,8 @@
 # from index.html's shared head/styles/header/footer, using one compact product-page layout.
 # Run from inside pws.site:  python3 "../Website Mockups/_gen_workshop_pages.py"
 # Edit page content in PAGES below, then re-run. Re-run too after changing index.html's header/footer/styles.
-import json, re
+import json, re, sys
+ONLY = sys.argv[1:]  # optional: only (re)build these page files, e.g. python3 _gen_workshop_pages.py first-cut.html
 s = open('index.html').read()
 top = s[:s.index('<title>')]
 headbits = s[s.index('<title>'):s.index('<style>')]
@@ -389,6 +390,89 @@ PAGES = {
      {'wix':'48e650_294e5bfb8a5a4f129b4d18eb6bfb13ee~mv2.jpg','local':L(9),'alt':'Kids building at their own workbenches'},
      {'wix':'48e650_f76fd946f1394ccfb474b63981ed4089~mv2.jpg','local':L(8),'alt':'Proud party guests with their projects'},
      {'wix':'48e650_ee3a199aac484e5b9beeea69aab7ced1~mv2.jpg','local':L(12),'alt':'Sanding a project at a birthday party'}]),
+ # ---- DRAFT pages (Henk 14 Dec 2026): live on the site but hidden (no card, no menu link, noindex). Plans in henk-brain Prowell WoodSkills/Services/ ----
+ 'bachelor-build.html': dict(
+   name='Bachelor Build', tag='Bachelor parties · groups of 5–8 · booked by request',
+   titleHtml='Before the big day, <em>build something with the guys.</em>',
+   lede="A bachelor morning the guys will actually remember. Three hours in our professional woodworking studio in Paarl: real tools, a bit of friendly competition and plenty of banter, with a facilitator guiding the way. Every one of you walks out with something he made, and the groom leaves with a piece signed by the whole crew.",
+   facts=[['Duration','3 hours'],['Group','5 to 8 guys'],['When','Saturdays'],['Skill','No experience needed']],
+   price='R550', priceNote='Per person, for groups of 5 to 8. All materials included.',
+   bookLabel='Request booking', mailSubject='Bachelor Build booking request', navMail='Bachelor Build booking request',
+   waMsg="""Hi Henk! My name is [your name] and I'd like to book a Bachelor Build at Prowell WoodSkills.
+
+Preferred date (Saturday): [day and date]
+Preferred start time: [e.g. 09:00]
+Group size: [5 to 8 guys]
+Groom's name and wedding date: [for branding his piece]
+Our 3 project choices (if decided): [1. ...  2. ...  3. ...]
+
+Please let me know if that date is available. Thank you!""",
+   altHtml='Booked by request on Saturdays. Tell us the date and we will confirm it.',
+   included=['A facilitator guiding the group','All tools, safety gear and timber','A finished piece for every guy','A keepsake for the groom, signed by the crew','Coffee and tea','Music and the big screen'],
+   bring=['Closed shoes','Clothes that can get dusty','A clear head: drinks come out after tools down','Your crew of 5 to 8'],
+   dayTitle='How the morning works',
+   day=[['Coffee & safety','Aprons on and a quick safety briefing. The groom gets the Foreman apron.'],
+        ['Build it, guided','Each guy builds one of the 3 projects the groom picked, with real tools.'],
+        ["The Groom's Challenge",'Straightest saw cut and fewest hammer hits, live on the big screen. Losers sweep.'],
+        ["Sign the groom's piece",'Everyone brands his name and one line of marriage advice into it.'],
+        ['Tools down, then drinks','Group photo, then drinks at the table once the last cut is done.']],
+   sideTitle='Perfect for', perfectFor=['Bachelor parties','The groom and his groomsmen','A Saturday morning before the evening plans','Guys who like tools','First-timers welcome'],
+   projectsBlock=dict(
+     how=dict(title='How the projects work', size='Max size 20 × 20 × 20 cm <small>per project</small>',
+       steps=[['The groom picks 3','From our ideas below or your own (a photo works).'],
+              ['Keep it small','Max <strong>20 × 20 × 20 cm</strong>, so everyone finishes in three hours.'],
+              ['Send them 2 days before','So we can prepare the timber.'],
+              ['Choose on the day','Each guy builds <strong>any one</strong> of the 3.']]),
+     ideasTitle='Project ideas for the crew',
+     ideasIntro='Made for the braai, the bar and the garage. Pick from these or bring your own idea:',
+     ideas=[['Bottle Opener','Wall-mounted, with a magnet that catches the caps.'],
+            ['Coaster Set','Four coasters with your initials branded in.'],
+            ['Bottle Holder','A balancing holder for one bottle of wine or beer.'],
+            ['Braai Spice Box','A small box with a sliding lid for salt and spices.'],
+            ['Phone Stand','For the braai area, the garage or the desk.'],
+            ["Groom's Keepsake Box",'For the rings, cufflinks or the speech, signed by the crew.']],
+     note='Not sure if your idea will work? Send a photo when you book and we will confirm it fits the 20 × 20 × 20 cm size and the 3-hour session.'),
+   videoLabel='Watch a group in action', video={'host':'youtube','id':''}, videoPoster={'local':L(18)},
+   photos=SP([18,14,22,21,12,10]),
+   draft=dict(note="<b>Draft, not linked yet.</b> Working name <b>Bachelor Build</b> (other options: The Groom's Crew, Stag Build). Runs as Craft Together behind the scenes. Lines marked <span class=\"opt\">Optional</span> are extras you have not picked yet.",
+     optional=['Saturdays','A keepsake for the groom, signed by the crew','A clear head: drinks come out after tools down',"The Groom's Challenge","Sign the groom's piece",'Tools down, then drinks',"Groom's Keepsake Box"])),
+ 'corporate-team-build.html': {'name': 'Build the Table', 'tag': 'Company teams · up to 15 people · booked by request', 'titleHtml': 'Your team builds it. <em>Your office keeps it.</em>', 'lede': 'One real piece of furniture, built by your whole team in one day. Together you turn solid hardwood into a modern reception coffee table: charred, inlaid, oiled and branded with your logo. Everyone gets a role, every crew depends on the others, and it only comes together if the team does. Then it goes back to your office, where it stays as the story everyone tells.', 'facts': [['Duration', 'Half day'], ['Team', 'Up to 15'], ['Wood', 'Solid hardwood'], ['Skill', 'No experience needed']], 'price': 'Quote on request', 'priceNote': 'A base price for the furniture piece plus a price per person.', 'bookLabel': 'Request a quote', 'waMsg': "Hi Henk! My name is [your name] from [company] and I'd like a quote for a Build the Table team session at Prowell WoodSkills.\n\nPreferred date: [day and date]\nTeam size: [up to 15 people]\nOccasion: [e.g. year-end function, team day, new team kick-off]\nAnything special: [e.g. logo to brand, colour of the office]\n\nThank you!", 'mailSubject': 'Build the Table team building quote request', 'altHtml': "Weekdays, by request. Tell us your team size and preferred date and we'll send a quote.", 'included': ['A solid hardwood coffee table for your office', 'Your company logo branded into the table', 'A facilitator plus the big-screen build guide', 'All tools, safety gear and finishes', 'Coffee, tea and snacks', 'Time-lapse video and team photo of your build'], 'bring': ['Closed shoes', 'Clothes that can get dusty', "Your logo (we'll make the branding iron)", 'Your team: up to 15 people'], 'dayTitle': 'How the day works', 'day': [['Welcome & briefing', "Coffee, a safety briefing and the reveal of what you're building, on the big screen."], ['Form your crews', 'The team splits into the Base, Top and Finish crews, plus one Foreman who holds the blueprint.'], ['Build against the clock', "Timed rounds with a live countdown and crew progress on the big screen. Every part has to fit the other crews' work."], ['Assembly & reveal', 'The crews bring their parts together, everyone signs the underside, and you brand it with your logo. Time-lapse and team photo to end.']], 'sideTitle': 'Perfect for', 'perfectFor': ['Year-end functions', 'Team days', 'New team kick-offs', 'Management teams', 'Client or partner events', 'Teams who are tired of the usual wine farm'], 'projectsBlock': {'how': {'title': 'How your team works together', 'steps': [['The Foreman', 'Only one person sees the full blueprint. They have to lead and communicate it.'], ['Base crew', 'Cuts and joins the legs and frame, then chars the base with fire (shou sugi ban).'], ['Top crew', 'Glues up the hardwood top and inlays the butterfly keys.'], ['Finish crew', 'Builds the lower shelf, sands, oils and brands your logo.']]}, 'ideasTitle': 'What your team builds', 'ideasIntro': 'A modern reception coffee table that looks at home in any office: warm hardwood, a dark base and details people ask about.', 'ideas': [['Solid hardwood top', 'Oak or iroko that lasts 20+ years, not a craft project.'], ['Charred black base', 'The Japanese shou sugi ban technique, done with a blowtorch.'], ['Butterfly keys', 'Classic inlays across the top, a signature detail.'], ['Lower shelf', 'Space for magazines, plants or your company book.'], ['Your logo, branded', 'Burned into the wood with your own branding iron.'], ['Signed by the team', 'Every name on the underside, where it stays.']]}, 'videoLabel': 'Watch a team build', 'video': {'host': 'youtube', 'id': ''}, 'videoPoster': {'local': 'images/studio/studio-22.webp'}, 'photos': [{'wix': '48e650_b68e59e45776478094483cdcecd335ad~mv2.jpeg', 'local': 'images/studio/studio-14.webp', 'alt': 'A team working at the benches'}, {'wix': '48e650_9f2eca3bc2d54f14a915642eea8a9cc0~mv2.jpeg', 'local': 'images/studio/studio-22.webp', 'alt': 'The studio set up for a group'}, {'wix': '48e650_711ef977c1274b488065b27ba9c9aa5a~mv2.jpeg', 'local': 'images/studio/studio-21.webp', 'alt': 'Finished wooden projects'}, {'wix': '48e650_e86667be730249f9bc20a22f4810ceba~mv2.jpeg', 'local': 'images/studio/studio-12.webp', 'alt': 'Sanding a project'}, {'wix': '48e650_c536967e20044ac5b79e1b51b19a9474~mv2.jpeg', 'local': 'images/studio/studio-18.webp', 'alt': 'Group working at the benches'}, {'wix': '48e650_895e6e7a88dc48058d115c00134fa486~mv2.jpeg', 'local': 'images/studio/studio-10.webp', 'alt': 'Tools and benches in the studio'}, {'wix': '48e650_395dcf55cd4d4737b867572f8c2bc2ff~mv2.jpeg', 'local': 'images/studio/studio-5.webp', 'alt': 'Projects taking shape'}], 'navMail': 'Build the Table team building quote request', 'draft': {'note': '<b>Draft, not linked yet.</b> Working name <b>Build the Table</b> (other options: Team Table Build, The Office Piece). Still to set: prices, half day or full day, wood species. Plan: henk-brain Prowell WoodSkills/Services/corporate-team-building.md', 'optional': []}},
+ 'woodworking-101.html': dict(
+   name='First Cut', tag='Adults · complete beginners · 3-hour workshop',
+   titleHtml='Never used a saw? <em>Start here.</em>',
+   lede="A dense, hands-on introduction to woodworking for adults. In three hours you learn the basic tools and techniques one by one, each with a short demo on the big screen, and you practise every step on your own small lidded box. You leave with the box, a cheat sheet and the confidence to start your own projects at home.",
+   facts=[['Duration','3 hours'],['Level','Complete beginner'],['Group','Small group'],['You make','A lidded box']],
+   price='2027', priceNote='Dates and price to be announced. Ask us and we will tell you first.',
+   bookLabel='Ask for a date', mailSubject='First Cut workshop enquiry', navMail='First Cut workshop enquiry',
+   waMsg="""Hi Henk! My name is [your name] and I'm interested in the First Cut woodworking workshop at Prowell WoodSkills.
+
+Number of people: [1 or more]
+Days that suit me: [e.g. Saturday mornings]
+
+Please let me know when the next one runs. Thank you!""",
+   altHtml='For adults with no woodworking experience. Small groups, so everyone gets hands-on time.',
+   included=['Your own bench, tools and safety gear','All timber, glue, screws and finish','Short demo videos on the big screen','A finished lidded box to take home','A take-home cheat sheet','Coffee and tea'],
+   bring=['Closed shoes','Clothes that can get dusty','Your questions, lots of them'],
+   learnTitle='What you will learn, hands-on',
+   learnAll=['Workshop safety and good habits','Wood basics: grain, softwood and hardwood, ply and MDF','Measuring and marking accurately','Sawing by hand: crosscut, rip and the pull saw','Planing an edge and a chamfer','Drilling, countersinking and pocket screws','Basic joints: butt, dowel and pocket screw','Gluing, clamping and checking for square','Sanding in the right grit order','Finishing: oil, wax or varnish'],
+   sideTitle='How the morning works',
+   sideSteps=[['Safety & wood','A quick safety briefing and how to read the wood.'],
+              ['Measure, saw & plane','Mark and cut the parts of your box, then true the edges.'],
+              ['Drill, join & glue','Pilot holes, pocket screws, glue and clamps.'],
+              ['Sand, finish & next steps','Sand, oil, a photo with your box, and where to go from here.']],
+   projectsBlock=dict(
+     ideasTitle='Also shown on the day',
+     ideasIntro='Demonstrated and on your cheat sheet, so you know what to try next:',
+     ideas=[['Chisels','Paring and chopping, with your hands behind the edge.'],
+            ['Power tools','What the table saw, mitre saw, jigsaw, router and sander do.'],
+            ['Sharpening','How to hone a chisel or plane iron.'],
+            ['Wood movement','Why wood swells and shrinks, and how to plan for it.'],
+            ['Buying timber','What to look for at the timber yard.'],
+            ['A starter tool kit','The few tools worth buying first for home.']]),
+   videoLabel='Watch a workshop', video={'host':'youtube','id':''}, videoPoster={'local':L(12)},
+   photos=SP([12,13,9,17,5,21]),
+   draft=dict(note="<b>Draft, not linked yet.</b> Working name <b>First Cut</b> (other options: Woodworking from Zero, Sawdust Starter). Still to set: price, group size, day and time. Plan: henk-brain Prowell WoodSkills/woodworking-101-2027.md", optional=[])),
+
  'craft-together.html': dict(
    name='Craft Together', tag='Families, friends & teams · groups of 5–8 · booked by request',
    titleHtml='Skip the wine farm. <em>Build something together.</em>',
@@ -424,14 +508,33 @@ PAGES = {
      {'wix':'48e650_395dcf55cd4d4737b867572f8c2bc2ff~mv2.jpeg','local':L(5),'alt':'Projects taking shape'}]),
 }
 
+# Meta click-event script: kept at the end of every page (copied from craft-together.html so a re-run keeps it)
+_ct = open('craft-together.html').read()
+PIXEL = _ct[_ct.index('<!-- Meta Pixel click events -->'):].rstrip('\n') if '<!-- Meta Pixel click events -->' in _ct else ''
+# DRAFT pages (hidden, not linked from the home page or menus): noindex + a "draft" bar + 'Optional' pills; remove `draft` from the page entry when Henk approves it.
+DRAFT_CSS = '<style>.pv-bar{position:relative;z-index:5;background:var(--charcoal);color:var(--white);border-radius:14px;padding:12px 16px;margin:0 0 16px;font-size:13.5px;line-height:1.45}.pv-bar b{color:var(--gold-light)}.opt{display:inline-block;margin-left:6px;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:var(--gold);color:var(--charcoal);border-radius:100px;padding:2px 8px;vertical-align:middle}</style>'
+DRAFT_JS = '''<script>
+(function(){var D=PAGE.draft; if(!D)return; var w=document.querySelector('main .wrap'); if(!w)return;
+  var b=document.createElement('div'); b.className='pv-bar'; b.innerHTML=D.note; w.insertBefore(b,w.firstChild);
+  var m=D.optional||[]; document.querySelectorAll('dd, li span, .steps b, .idea b, .how4 b').forEach(function(el){
+    var t=el.textContent.replace(/^\\d+/,'').trim(); if(m.indexOf(t)>-1){var o=document.createElement('span');o.className='opt';o.textContent='Optional';el.appendChild(o);}});
+})();
+</script>'''
 for fname, d in PAGES.items():
+    if ONLY and fname not in ONLY: continue
     if isinstance(d.get('videoPoster'), str): pass
     hb = re.sub(r'<title>.*?</title>', f"<title>{d['name']} · Prowell WoodSkills</title>", headbits)
     desc = (d.get('lede') or 'The woodworking projects kids build at the Prowell WoodSkills Kids Holiday Experience in Paarl.')[:155]
     hb = re.sub(r'<meta name="description" content=".*?">', f'<meta name="description" content="{desc}">', hb)
     hdr = header
+    if d.get('navMail'):  # request-only pages: nav CTA emails a request, not a holiday spot
+        hdr = hdr.replace('<a class="btn btn-primary" href="index.html#calendar">Book a holiday spot</a>', '<a class="btn btn-primary" href="mailto:henkvds17@gmail.com?subject=' + d['navMail'].replace(' ', '%20') + '">Request a date</a>')
     if fname == 'craft-together.html':  # group page: nav CTA requests a date by email, not a holiday spot
         hdr = hdr.replace('<a class="btn btn-primary" href="index.html#calendar">Book a holiday spot</a>', '<a class="btn btn-primary" href="mailto:henkvds17@gmail.com?subject=Craft%20Together%20booking%20request&body=Hi%20Henk%2C%0A%0AI%20would%20like%20to%20book%3A%0ADate%3A%0ATime%3A%0AGroup%20size%3A%0A%0AMy%20name%3A%0A">Request a date</a>')
-    page = top + hb + style + '\n' + CSS + '\n' + hdr + BODY + footer + '\n' + SCRIPT.replace('__PAGE__', json.dumps(d, ensure_ascii=False, indent=1)) + '\n'
+    if d.get('draft'):
+        hb = hb.replace('<title>', '<meta name="robots" content="noindex, nofollow">\n<title>', 1)
+    page = top + hb + style + '\n' + CSS + ('\n' + DRAFT_CSS if d.get('draft') else '') + '\n' + hdr + BODY + footer + '\n' + SCRIPT.replace('__PAGE__', json.dumps(d, ensure_ascii=False, indent=1)) + '\n'
+    if d.get('draft'): page += DRAFT_JS + '\n'
+    if PIXEL: page += '\n' + PIXEL + '\n'
     open(fname, 'w').write(page)
     print(fname, len(page))
