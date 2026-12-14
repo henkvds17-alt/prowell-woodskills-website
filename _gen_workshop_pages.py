@@ -2,7 +2,8 @@
 # from index.html's shared head/styles/header/footer, using one compact product-page layout.
 # Run from inside pws.site:  python3 "../Website Mockups/_gen_workshop_pages.py"
 # Edit page content in PAGES below, then re-run. Re-run too after changing index.html's header/footer/styles.
-import json, re
+import json, re, sys
+ONLY = sys.argv[1:]  # optional: page file names to (re)build; default all. Re-running drops the hand-added Meta click script at the end of each page (see README).
 s = open('index.html').read()
 top = s[:s.index('<title>')]
 headbits = s[s.index('<title>'):s.index('<style>')]
@@ -13,7 +14,7 @@ for a in ['#experiences', '#calendar', '#studio', '#visit', '#faq', '#contact', 
     header = header.replace(f'href="{a}"', f'href="index.html{a}"')
     footer = footer.replace(f'href="{a}"', f'href="index.html{a}"')
 # pull the booking email templates from index.html so there is one source of truth
-WA = {k: re.search(r'const %s = `(.*?)`;' % k, s, re.S).group(1) for k in ['WA_PARTY', 'WA_CRAFT']}
+WA = {k: re.search(r'const %s = `(.*?)`;' % k, s, re.S).group(1) for k in ['WA_PARTY', 'WA_CRAFT', 'WA_BACHELOR']}
 
 CSS = '''<style>
   /* COMPACT WORKSHOP PAGE (product-page layout) */
@@ -389,6 +390,43 @@ PAGES = {
      {'wix':'48e650_294e5bfb8a5a4f129b4d18eb6bfb13ee~mv2.jpg','local':L(9),'alt':'Kids building at their own workbenches'},
      {'wix':'48e650_f76fd946f1394ccfb474b63981ed4089~mv2.jpg','local':L(8),'alt':'Proud party guests with their projects'},
      {'wix':'48e650_ee3a199aac484e5b9beeea69aab7ced1~mv2.jpg','local':L(12),'alt':'Sanding a project at a birthday party'}]),
+ # Bachelor Build (preview 14 Dec 2026, Henk): Craft Together underneath, sold as its own service for bachelor groups.
+ # Plan: henk-brain Prowell WoodSkills/Services/bachelor-party.md. Lines marked (optional) are extras Henk has not picked yet.
+ 'bachelor-build.html': dict(
+   name='Bachelor Build', tag='Bachelor parties · groups of 5–8 · booked by request',
+   titleHtml='Before the big day, <em>build something with the guys.</em>',
+   lede="A bachelor morning the guys will actually remember. Three hours in our professional woodworking studio in Paarl: real tools, a bit of friendly competition and plenty of banter, with a facilitator guiding the way. Every one of you walks out with something he made, and the groom leaves with a piece signed by the whole crew.",
+   facts=[['Duration','3 hours'],['Group','5 to 8 guys'],['When','Saturdays'],['Skill','No experience needed']],
+   price='R550', priceNote='Per person, for groups of 5 to 8. All materials included.',
+   bookLabel='Request booking', waMsg=WA['WA_BACHELOR'], mailSubject='Bachelor Build booking request',
+   altHtml='Booked by request on Saturdays. Tell us the date and we will confirm it.',
+   included=['A facilitator guiding the group','All tools, safety gear and timber','A finished piece for every guy','A keepsake for the groom, signed by the crew','Coffee and tea','Music and the big screen'],
+   bring=['Closed shoes','Clothes that can get dusty','A clear head: drinks come out after tools down','Your crew of 5 to 8'],
+   dayTitle='How the morning works',
+   day=[['Coffee & safety','Aprons on and a quick safety briefing. The groom gets the Foreman apron.'],
+        ['Build it, guided','Each guy builds one of the 3 projects the groom picked, with real tools.'],
+        ["The Groom's Challenge",'Straightest saw cut and fewest hammer hits, live on the big screen. Losers sweep.'],
+        ["Sign the groom's piece",'Everyone brands his name and one line of marriage advice into it.'],
+        ['Tools down, then drinks','Group photo, then drinks at the table once the last cut is done.']],
+   sideTitle='Perfect for', perfectFor=['Bachelor parties','The groom and his groomsmen','A Saturday morning before the evening plans','Guys who like tools','First-timers welcome'],
+   projectsBlock=dict(
+     how=dict(title='How the projects work', size='Max size 20 × 20 × 20 cm <small>per project</small>',
+       steps=[['The groom picks 3','From our ideas below or your own (a photo works).'],
+              ['Keep it small','Max <strong>20 × 20 × 20 cm</strong>, so everyone finishes in three hours.'],
+              ['Send them 2 days before','So we can prepare the timber.'],
+              ['Choose on the day','Each guy builds <strong>any one</strong> of the 3.']]),
+     ideasTitle='Project ideas for the crew',
+     ideasIntro='Made for the braai, the bar and the garage. Pick from these or bring your own idea:',
+     ideas=[['Bottle Opener','Wall-mounted, with a magnet that catches the caps.'],
+            ['Coaster Set','Four coasters with your initials branded in.'],
+            ['Bottle Holder','A balancing holder for one bottle of wine or beer.'],
+            ['Braai Spice Box','A small box with a sliding lid for salt and spices.'],
+            ['Phone Stand','For the braai area, the garage or the desk.'],
+            ["Groom's Keepsake Box",'For the rings, cufflinks or the speech, signed by the crew.']],
+     note='Not sure if your idea will work? Send a photo when you book and we will confirm it fits the 20 × 20 × 20 cm size and the 3-hour session.'),
+   videoLabel='Watch a group in action', video={'host':'youtube','id':''}, videoPoster={'local':L(18)},
+   photos=SP([18,14,22,21,12,10])),
+
  'craft-together.html': dict(
    name='Craft Together', tag='Families, friends & teams · groups of 5–8 · booked by request',
    titleHtml='Skip the wine farm. <em>Build something together.</em>',
@@ -425,11 +463,14 @@ PAGES = {
 }
 
 for fname, d in PAGES.items():
+    if ONLY and fname not in ONLY: continue
     if isinstance(d.get('videoPoster'), str): pass
     hb = re.sub(r'<title>.*?</title>', f"<title>{d['name']} · Prowell WoodSkills</title>", headbits)
     desc = (d.get('lede') or 'The woodworking projects kids build at the Prowell WoodSkills Kids Holiday Experience in Paarl.')[:155]
     hb = re.sub(r'<meta name="description" content=".*?">', f'<meta name="description" content="{desc}">', hb)
     hdr = header
+    if fname == 'bachelor-build.html':
+        hdr = hdr.replace('<a class="btn btn-primary" href="index.html#calendar">Book a holiday spot</a>', '<a class="btn btn-primary" href="mailto:henkvds17@gmail.com?subject=Bachelor%20Build%20booking%20request">Request a date</a>')
     if fname == 'craft-together.html':  # group page: nav CTA requests a date by email, not a holiday spot
         hdr = hdr.replace('<a class="btn btn-primary" href="index.html#calendar">Book a holiday spot</a>', '<a class="btn btn-primary" href="mailto:henkvds17@gmail.com?subject=Craft%20Together%20booking%20request&body=Hi%20Henk%2C%0A%0AI%20would%20like%20to%20book%3A%0ADate%3A%0ATime%3A%0AGroup%20size%3A%0A%0AMy%20name%3A%0A">Request a date</a>')
     page = top + hb + style + '\n' + CSS + '\n' + hdr + BODY + footer + '\n' + SCRIPT.replace('__PAGE__', json.dumps(d, ensure_ascii=False, indent=1)) + '\n'

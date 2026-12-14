@@ -842,6 +842,7 @@ fbq('track','PageView');
           <li><a href="holiday-projects.html">Kids Holiday Experience</a></li>
           <li><a href="kids-birthday-party.html">Kids Birthday Party</a></li>
           <li><a href="craft-together.html">Craft Together</a></li>
+          <li><a href="bachelor-build.html">Bachelor Build</a></li>
           <li><a href="#calendar">Calendar</a></li>
         </ul>
       </div>
@@ -889,6 +890,15 @@ const WA_CRAFT = `Hi Henk! My name is [your name] and I'd like to book a Craft T
 🪵 Our 3 project choices (if decided): [1. …  2. …  3. …]
 
 Please let me know if that date is available. Thank you!`;
+const WA_BACHELOR = `Hi Henk! My name is [your name] and I'd like to book a Bachelor Build at Prowell WoodSkills.
+
+Preferred date (Saturday): [day and date]
+Preferred start time: [e.g. 09:00]
+Group size: [5 to 8 guys]
+Groom's name and wedding date: [for branding his piece]
+Our 3 project choices (if decided): [1. …  2. …  3. …]
+
+Please let me know if that date is available. Thank you!`;
 const WA_GENERAL = `Hi Henk! My name is [your name] and I have a question about Prowell WoodSkills:
 
 [your question]
@@ -915,7 +925,13 @@ const workshops = [
     facts:[["Duration","3 hours"],["Group","5 to 8 people"],["When","Weekdays"],["Language","Afr & Eng"]],
     price:"R550", priceNote:"per person",
     more:{label:"Read more", href:"craft-together.html"},
-    booking:"request", cta:"Request booking", href: mail("Craft Together booking request", WA_CRAFT) }
+    booking:"request", cta:"Request booking", href: mail("Craft Together booking request", WA_CRAFT) },
+  { name:"Bachelor Build", audience:"Adults", tag:"Bachelor parties · groups of 5–8", photo:"images/studio/studio-18.webp",
+    blurb:"A bachelor morning the guys will remember: real tools, a bit of competition, and everyone takes home something he made. The groom leaves with a piece signed by the whole crew.",
+    facts:[["Duration","3 hours"],["Group","5 to 8 guys"],["When","Saturdays"],["Language","Afr & Eng"]],
+    price:"R550", priceNote:"per person",
+    more:{label:"Read more", href:"bachelor-build.html"},
+    booking:"request", cta:"Request booking", href: mail("Bachelor Build booking request", WA_BACHELOR) }
 ];
 
 /* KIDS HOLIDAY SESSIONS — PROJECT MAP ONLY (Henk 2 Dec 2026: the page must never show hand-copied spots).
